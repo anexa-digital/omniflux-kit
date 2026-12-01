@@ -86,3 +86,7 @@ la etiqueta (`git ls-remote`), `uv sync --locked`.
 | 0a | `omniflux_kit` + `omniflux_dynamics` cosechados de Omnipax y OmniTrax con sus pruebas; licencia, cabeceras, CI, changelog, `use-kit.sh`, skill. Ambas apps instalan la etiqueta en una rama y pasan sus pruebas. | v0.1.0 |
 | 0b | Motor `omniflux` + `omniflux-agent`; repo del cliente con registro vacío; alta en la plataforma; un evento firmado de cada borde vuelve como callback | v0.2.0 |
 | 1–6 | Envío de pedidos de Omnipax, lectura de vuelta, maestros, escrituras de OmniTrax, agente y Winbox, limpieza | v0.3+ |
+
+Propuestas aplazadas (no aceptadas; se retoman cuando un flujo concreto las necesite):
+`docs/propuestas/corridas-durables-por-pasos.md` (pasos durables, esperar datos, reanudar desde un paso; evaluación
+de `pg_durable`).
