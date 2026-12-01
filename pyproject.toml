@@ -1,0 +1,60 @@
+# The workspace of the kit: one tag for every distribution (docs/adr/ADR-001). Not a package itself.
+[project]
+name = "omniflux-kit-workspace"
+version = "0.1.0"
+requires-python = ">=3.14"
+
+[tool.uv]
+package = false
+# Supply chain, as in every Anexa system: never resolve a distribution uploaded less than a week ago. A critical CVE
+# fix may override one package with `exclude-newer-package`, said in the changelog.
+exclude-newer = "7 days"
+
+[tool.uv.workspace]
+members = ["packages/kit", "packages/dynamics"]
+
+[tool.uv.sources]
+omniflux-kit = { workspace = true }
+omniflux-dynamics = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "omniflux-kit[sql]",
+    "omniflux-dynamics",
+    "pytest>=9.0",
+    "anyio>=4.10",
+    "ruff>=0.14",
+    "mypy>=1.18",
+    "fastapi>=0.120",  # only for the types of `observability.instrument`; the engine (0.2) depends on it
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "packages/kit/tests", "packages/dynamics/tests"]
+addopts = "-p no:cacheprovider --import-mode=importlib"
+markers = ["postgres: needs OMNIFLUX_TEST_DATABASE_URL (a disposable PostgreSQL with pgmq)"]
+
+[tool.logfire]
+# Unit tests call the kit before (or without) configuring Logfire; a process always configures it first.
+ignore_no_config = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "RUF", "SIM", "PT", "C4", "PIE", "RET"]
+ignore = [
+    "S101",
+    "PT018",  # `assert a and b` reads as one fact in these tests
+    "ASYNC109",  # a per-call timeout is passed to httpx2, not used to cancel the coroutine
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S608"]
+"tests/**" = ["S105", "S106", "S603", "S607"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+packages = ["omniflux_kit", "omniflux_dynamics"]
+plugins = ["pydantic.mypy"]

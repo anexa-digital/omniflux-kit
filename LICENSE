@@ -1,0 +1,42 @@
+LICENCIA PROPIETARIA — ANEXA DIGITAL
+
+Copyright (c) 2026 Anexa Digital. Todos los derechos reservados.
+
+Este software (el «Kit»), incluidos su código fuente, estilos, textos, documentación y cualquier
+archivo de este repositorio, es propiedad exclusiva de Anexa Digital y está protegido por las leyes
+de derecho de autor y los tratados internacionales aplicables.
+
+1. Distribución privada. El Kit se aloja en un repositorio privado de Anexa Digital y solo se entrega
+   como dependencia, por etiqueta de Git, de las aplicaciones y servicios que Anexa Digital desarrolla,
+   directamente o para sus clientes en virtud de un contrato vigente con Anexa Digital. Entregar un
+   servicio que contiene el Kit no constituye licencia, cesión ni autorización de uso del Kit por
+   separado, ni da acceso a su repositorio.
+
+2. Usos autorizados. Solo pueden usar, instalar, ejecutar y modificar el Kit: (a) Anexa Digital;
+   (b) las personas y empresas que lo hagan por encargo de Anexa Digital y dentro de ese encargo;
+   (c) los clientes de Anexa Digital, exclusivamente como parte de las aplicaciones que Anexa Digital
+   les entrega y en los términos de su contrato.
+
+3. Usos prohibidos. Salvo autorización previa, expresa y escrita de Anexa Digital, queda prohibido a
+   cualquier otra persona o entidad: copiar, reproducir, modificar, traducir, adaptar, crear obras
+   derivadas, distribuir, publicar, sublicenciar, vender, alquilar, prestar o poner a disposición el
+   Kit o cualquiera de sus partes; usarlo en productos, servicios o proyectos propios o de terceros;
+   usarlo para entrenar o alimentar sistemas de inteligencia artificial o modelos de aprendizaje
+   automático; o retirar o alterar este aviso y los avisos de propiedad incluidos en el Kit.
+
+4. Contribuciones. Todo aporte enviado a este repositorio se entiende cedido a Anexa Digital en su
+   totalidad, sin contraprestación, y queda sujeto a esta misma licencia.
+
+5. Sin garantía. EL KIT SE ENTREGA «TAL CUAL», SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O IMPLÍCITA,
+   INCLUIDAS, SIN LIMITACIÓN, LAS DE COMERCIABILIDAD, IDONEIDAD PARA UN FIN DETERMINADO Y NO
+   INFRACCIÓN. EN NINGÚN CASO ANEXA DIGITAL SERÁ RESPONSABLE POR DAÑOS DERIVADOS DEL USO O DE LA
+   IMPOSIBILIDAD DE USO DEL KIT.
+
+6. Terminación. Cualquier uso fuera de lo autorizado termina de inmediato los derechos aquí
+   reconocidos y obliga a destruir todas las copias del Kit en poder del infractor, sin perjuicio de
+   las acciones legales que correspondan.
+
+7. Ley aplicable. Esta licencia se rige por las leyes de la República de Colombia. Para lo no
+   previsto aquí, Anexa Digital se reserva todos los derechos.
+
+Contacto: info@anexa.digital

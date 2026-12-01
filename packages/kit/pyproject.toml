@@ -1,0 +1,29 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "omniflux-kit"
+version = "0.1.0"
+description = "Anexa Digital's integration kit: HTTP calls, outcomes, contracts, signed webhooks, outbox, observability"
+requires-python = ">=3.14"
+authors = [{ name = "Anexa Digital" }]
+license = { text = "Proprietary (see LICENSE)" }
+dependencies = [
+    "httpx2>=2.16,<3",
+    "pydantic>=2.12,<3",
+    "pydantic-settings>=2.11,<3",
+    "cryptography>=44",
+    "logfire[httpx]>=5.1,<7",
+    # httpx2 is instrumented from 0.65b0 on (logfire.instrument_httpx finds it).
+    "opentelemetry-instrumentation-httpx>=0.65b0",
+]
+
+[project.optional-dependencies]
+# The database side: pgmq and the outbox. The local agent installs the kit without it.
+sql = [
+    # <2.1: the OpenTelemetry SQLAlchemy instrumentation supports only the 2.0 series.
+    "sqlalchemy[asyncio]>=2.0.36,<2.1",
+    "asyncpg>=0.30",
+    "logfire[sqlalchemy]>=5.1,<7",
+]
