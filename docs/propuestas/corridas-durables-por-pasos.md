@@ -175,7 +175,7 @@ class EnrichAndDeliver(Flow[OrderIn]):
     name, version = "order.enrich_and_deliver", 1
     steps = (
         Step("customer", Customer, needs=(erp,), idempotent=True),
-        Step("prices", Prices, needs=(datalake,), idempotent=True),          # puede devolver Wait(...)
+        Step("prices", Prices, needs=(datalake,), idempotent=True),  # puede devolver Wait(...)
         Step("create", Created, needs=(erp,), idempotent=False, find=True),
         Step("notify", Notified, needs=(hub,), idempotent=True),
     )
@@ -185,7 +185,7 @@ class EnrichAndDeliver(Flow[OrderIn]):
 
 
 @resource(max_concurrent=4)
-async def erp(scope: ResourceScope) -> AsyncIterator[DynamicsClient]: ...   # yield; el cierre está garantizado
+async def erp(scope: ResourceScope) -> AsyncIterator[DynamicsClient]: ...  # yield; el cierre está garantizado
 ```
 
 ### Modelo de datos (mixins; cada sistema declara sus tablas, como con `OutboxMixin`)

@@ -1,6 +1,6 @@
 # omniflux-kit — rules for working in this repo
 
-- **What this is**: Anexa Digital's integration kit, private, one uv workspace and one tag `vX.Y.Z` for every
+- **What this is**: Anexa Digital's integration kit (public repo, proprietary license), one uv workspace and one tag `vX.Y.Z` for every
   distribution: `omniflux-kit` (`packages/kit`), `omniflux-dynamics` (`packages/dynamics`); the hub engine `omniflux`
   and the agent `omniflux-agent` arrive in 0.2. `docs/DISENO.md` is the design; `docs/adr` the decisions (accepted
   ADRs are superseded, never edited).

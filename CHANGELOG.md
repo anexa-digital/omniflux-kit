@@ -1,5 +1,16 @@
 # Cambios
 
+## Sin publicar
+
+- **El repo es público**: instalar el kit ya no pide credencial de GitHub, ni en el servidor, ni al construir una
+  imagen, ni en CI. La licencia sigue siendo propietaria (`LICENSE`).
+- **`scripts/use-kit.sh`** funciona contra la etiqueta: instala `git` en el contenedor (la imagen `uv` slim no lo
+  trae y `uv` lo usa para fuentes git) y monta el repo entero, así un proyecto en un subdirectorio (`cloud/` de
+  OmniTrax) ve sus fuentes por ruta (`../contracts`). Comprueba la etiqueta antes de reescribir `pyproject.toml`,
+  distingue «no llego al repo» de «la etiqueta no existe» y acepta etiquetas anotadas. Ya no monta
+  `~/.git-credentials`. Los consumidores vuelven a copiarlo.
+- `docs/ADOPCION.md`: qué necesita un `Dockerfile` (solo `git`) y la diferencia de cookies del `TestClient` con httpx2.
+
 ## v0.1.0 — 2026-12-01
 
 Primera versión: lo genérico cosechado de dos sistemas, con sus pruebas. Fase 0a del plan de Omniflux.

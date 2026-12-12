@@ -1,7 +1,7 @@
 # omniflux-kit
 
-Kit de integración de Anexa Digital: lo genérico que comparten los sistemas de Anexa y el hub Omniflux. Privado;
-licencia en `LICENSE`.
+Kit de integración de Anexa Digital: lo genérico que comparten los sistemas de Anexa y el hub Omniflux. El código es
+público y la licencia es propietaria (`LICENSE`).
 
 | Distribución | Para qué |
 |---|---|
