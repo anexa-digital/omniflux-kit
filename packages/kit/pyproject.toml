@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "omniflux-kit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Anexa Digital's integration kit: HTTP calls, outcomes, contracts, signed webhooks, outbox, observability"
 requires-python = ">=3.14"
 authors = [{ name = "Anexa Digital" }]

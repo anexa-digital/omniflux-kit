@@ -5,6 +5,7 @@ services, and what each failure means for a delivery (ADR-005)."""
 from decimal import Decimal
 from typing import Any
 
+import httpx2
 import pytest
 from omniflux_dynamics import Connection, DynamicsClient, DynamicsError, TokenCache
 from omniflux_dynamics.odata import key_of
@@ -166,3 +167,39 @@ async def test_calls_are_paced_by_the_connection() -> None:
     await dynamics.aclose()
     clock = dynamics._clock
     assert isinstance(clock, Clock) and clock.slept == [2.0, 2.0, 2.0]
+
+
+async def test_a_long_read_takes_only_the_first_rows_when_asked() -> None:
+    stub = DynamicsStub(page_size=2)
+    for number in range(5):
+        stub.add("Vendors", dataAreaId="c01", VendorAccount=f"V{number}")
+    async with client(stub) as dynamics:
+        pages = [page async for page in dynamics.pages("Vendors", where="dataAreaId eq 'c01'", top=3)]
+        assert [[row["VendorAccount"] for row in page] for page in pages] == [["V0", "V1", "V2"]]
+        assert stub.count("GET", "Vendors") == 1
+
+
+@pytest.mark.parametrize("body", ['{"values": []}', '{"value": "none"}'])
+async def test_an_answer_without_its_rows_is_a_failure_not_an_empty_read(body: str) -> None:
+    def handle(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path.endswith("/token"):
+            return httpx2.Response(200, json={"access_token": "t", "expires_in": 3600})
+        return httpx2.Response(200, text=body)
+
+    connection = Connection(
+        directory_id="directory", client_id="client", client_secret=SECRET, environment="sandbox", app_env="test",
+        resource_url="https://unit-test.sandbox.operations.dynamics.com", requests_per_minute=6000,
+    )  # fmt: skip
+    async with DynamicsClient(connection, transport=httpx2.MockTransport(handle), tokens=TokenCache()) as dynamics:
+        for read in (
+            dynamics.rows("Vendors", where="dataAreaId eq 'c01'"),
+            dynamics.find("Vendors", where="dataAreaId eq 'c01'"),
+            dynamics.every("Vendors", where="dataAreaId eq 'c01'"),
+        ):
+            with pytest.raises(DynamicsError) as failure:
+                await read
+            assert failure.value.code == "erp_answer_not_rows"
+            assert failure.value.next(idempotent=True) is Next.RETRY
+        with pytest.raises(DynamicsError) as failure:
+            [page async for page in dynamics.pages("Vendors")]
+        assert failure.value.code == "erp_answer_not_rows"

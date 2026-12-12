@@ -1,7 +1,7 @@
 # The workspace of the kit: one tag for every distribution (docs/adr/ADR-001). Not a package itself.
 [project]
 name = "omniflux-kit-workspace"
-version = "0.1.0"
+version = "0.1.1"
 requires-python = ">=3.14"
 
 [tool.uv]

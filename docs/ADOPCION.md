@@ -9,8 +9,8 @@ En el `pyproject.toml` del sistema:
 dependencies = ["omniflux-kit[sql]", "omniflux-dynamics"]
 
 [tool.uv.sources]
-omniflux-kit = { git = "https://github.com/anexa-digital/omniflux-kit", tag = "v0.1.0", subdirectory = "packages/kit" }
-omniflux-dynamics = { git = "https://github.com/anexa-digital/omniflux-kit", tag = "v0.1.0", subdirectory = "packages/dynamics" }
+omniflux-kit = { git = "https://github.com/anexa-digital/omniflux-kit", tag = "v0.1.1", subdirectory = "packages/kit" }
+omniflux-dynamics = { git = "https://github.com/anexa-digital/omniflux-kit", tag = "v0.1.1", subdirectory = "packages/dynamics" }
 ```
 
 Copiar `scripts/use-kit.sh` de este repo al sistema y subir de versión siempre con él (`scripts/use-kit.sh vX.Y.Z`):

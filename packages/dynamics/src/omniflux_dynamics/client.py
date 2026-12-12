@@ -9,7 +9,7 @@
   written and read as decimals. A failure raises `DynamicsError` with its `outcome` and `reach`: whoever delivers
   asks `outcomes.next_step` what to do. This client never retries by itself, except to renew a token once.
 - **Reads.** `rows` (one page of a filter), `find` (the first match), `one` (by key; None when absent), `every` (all
-  pages up to a limit) and `pages` (an iterator over long reads).
+  pages up to a limit) and `pages` (an iterator over long reads). An answer without its rows is a failure.
 - **Writes.** `create` (an OData entity) and `service` (a custom service under `/api/services`, which takes a whole
   document and may take minutes).
 """
@@ -150,8 +150,12 @@ _CODES = {
 
 
 def _rows(document: Json | None) -> list[Json]:
+    """The rows of a read. An answer without its list of rows is a failure: read as empty, a caller that compares
+    what it has with what Dynamics has would take every record for gone."""
     found = (document or {}).get("value")
-    return [row for row in found if isinstance(row, dict)] if isinstance(found, list) else []
+    if not isinstance(found, list):
+        raise DynamicsError("erp_answer_not_rows", Outcome.TRANSIENT)
+    return [row for row in found if isinstance(row, dict)]
 
 
 class DynamicsClient:
@@ -315,10 +319,12 @@ class DynamicsClient:
         select: Sequence[str] = (),
         expand: str | None = None,
         orderby: str | None = None,
+        top: int | None = None,
         page_size: int = PAGE_SIZE,
     ) -> AsyncIterator[list[Json]]:
-        """The rows of a long read, a page at a time, following `@odata.nextLink`."""
-        path: str | None = query_path(entity, where=where, select=select, expand=expand, orderby=orderby)
+        """The rows of a long read, a page at a time, following `@odata.nextLink`. With `top`, only that many rows
+        (a sample of a read that needs `expand` or `orderby`)."""
+        path: str | None = query_path(entity, where=where, select=select, expand=expand, orderby=orderby, top=top)
         while path is not None:
             document = await self._json("GET", path, prefer=f"odata.maxpagesize={page_size}")
             yield _rows(document)

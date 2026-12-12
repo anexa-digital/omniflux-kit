@@ -1,7 +1,12 @@
 # Cambios
 
-## Sin publicar
+## v0.1.1 — 2026-12-12
 
+- **`DynamicsClient.pages(top=...)`**: una lectura larga puede pedir solo las primeras filas (una muestra que
+  necesita `expand` u `orderby`, que `rows` no tiene).
+- **Una respuesta sin su lista de filas es un fallo** (`DynamicsError` `erp_answer_not_rows`, transitorio), no una
+  lectura vacía: `rows`, `find`, `every` y `pages` ya no devuelven cero filas cuando Dynamics responde 200 con un
+  cuerpo que no trae `value`. Quien compara lo que tiene con lo que hay en Dynamics no da nada por borrado.
 - **El repo es público**: instalar el kit ya no pide credencial de GitHub, ni en el servidor, ni al construir una
   imagen, ni en CI. La licencia sigue siendo propietaria (`LICENSE`).
 - **`scripts/use-kit.sh`** funciona contra la etiqueta: instala `git` en el contenedor (la imagen `uv` slim no lo

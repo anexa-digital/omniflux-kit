@@ -11,7 +11,7 @@ from omniflux_dynamics.client import (
 from omniflux_dynamics.guard import instance_problem, stub_in_force
 from omniflux_dynamics.odata import dumps, error_text, key_of, loads, query_path, quoted
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "Connection",
     "DynamicsClient",
